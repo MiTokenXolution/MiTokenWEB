@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MiToken – Nosotros</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+  /* ---------- VARIABLES ---------- */
+  :root{
+    --primary:#050A4F;
+    --primary-light:#0810A5;
+    --gray-50:#F9FAFB;
+    --gray-100:#F3F4F6;
+    --gray-600:#4B5563;
+    --gray-700:#374151;
+    --gray-900:#111827;
+    --white:#FFFFFF;
+    --footer-bg:#1F2937;
+    --footer-text:#9CA3AF;
+  }
+
+  /* ---------- RESET ---------- */
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'Poppins',sans-serif;line-height:1.6;color:var(--gray-900);background:var(--white);}
+  .container{max-width:1440px;margin:0 auto;padding:0 clamp(1rem,5vw,4rem);}
+
+  /* ---------- NAVBAR ---------- */
+  .navbar{
+    position:fixed;top:15px;left:15px;right:15px;z-index:1000;
+    background:rgba(255,255,255,.7);backdrop-filter:blur(40px);
+    border-radius:20px;border:1px solid rgba(255,255,255,.2);
+    box-shadow:0 8px 32px rgba(0,0,0,.1);transition:.3s;
+  }
+  .navbar.scrolled{background:rgba(255,255,255,.85);box-shadow:0 8px 40px rgba(0,0,0,.15);}
+  .nav-container{display:flex;align-items:center;justify-content:space-between;padding:1rem 2rem;height:80px;}
+  .logo{height:40px;width:auto;}
+  .nav-menu{display:flex;align-items:center;gap:2rem;}
+  .nav-link{font-weight:500;color:var(--gray-600);text-decoration:none;font-size:.9rem;transition:.3s;}
+  .nav-link:hover{color:var(--gray-900);}
+  .nav-link.active{color:var(--primary);font-weight:600;}
+  .nav-actions{display:flex;align-items:center;gap:1rem;}
+  .btn{display:inline-flex;align-items:center;justify-content:center;padding:.75rem 1.5rem;border-radius:8px;font-weight:600;font-size:.9rem;cursor:pointer;transition:.3s;border:none;text-decoration:none;white-space:nowrap;}
+  .btn-outline{background:rgba(255,255,255,.8);color:var(--gray-600);border:1px solid rgba(255,255,255,.3);box-shadow:0 4px 20px rgba(0,0,0,.05);}
+  .btn-outline:hover{background:rgba(255,255,255,.9);color:var(--gray-900);transform:translateY(-2px);}
+  .btn-primary{background:linear-gradient(135deg,var(--primary),var(--primary));color:var(--white);box-shadow:0 4px 20px rgba(5,10,79,.3);}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(5,10,79,.4);}
+
+  /* ---------- SECCIONES GENERALES ---------- */
+  .section{padding:4rem 0;}
+  .section-title{font-size:clamp(2rem,4vw,2.5rem);font-weight:700;margin-bottom:.75rem;line-height:1.3;}
+  .section-subtitle{font-size:1.05rem;color:var(--gray-600);max-width:600px;margin:0 auto;line-height:1.6;}
+  .section-header{text-align:center;margin-bottom:3.5rem;}
+
+  /* ---------- MISION VISION ---------- */
+  .mission-vision{
+    background:linear-gradient(135deg,rgba(255,255,255,.95)0%,rgba(248,250,252,.8)100%);
+    padding:2rem 0 4rem 0;
+    margin-top:100px;
+  }
+  .mv-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:4rem;
+    margin-top:3rem;
+  }
+  .mv-card{
+    background:rgba(255,255,255,.8);
+    backdrop-filter:blur(20px);
+    border-radius:24px;
+    padding:2.5rem;
+    border:1px solid rgba(255,255,255,.3);
+    box-shadow:0 8px 32px rgba(0,0,0,.08);
+    transition:.3s;
+    position:relative;
+    overflow:hidden;
+  }
+  .mv-card::before{
+    content:"";
+    position:absolute;
+    top:-50%;
+    right:-50%;
+    width:200%;
+    height:200%;
+    background:radial-gradient(circle,rgba(8,16,165,.05)0%,transparent 40%);
+    animation:rotate 20s linear infinite;
+  }
+  @keyframes rotate{
+    0%{transform:rotate(0deg);}
+    100%{transform:rotate(360deg);}
+  }
+  .mv-card:hover{
+    transform:translateY(-8px);
+    box-shadow:0 20px 60px rgba(0,0,0,.12);
+  }
+  .mv-header{
+    display:flex;
+    align-items:center;
+    gap:1rem;
+    margin-bottom:1.2rem;
+    position:relative;
+    z-index:1;
+  }
+  .mv-icon{
+    width:40px;
+    height:40px;
+    background:linear-gradient(135deg,var(--primary),var(--primary-light));
+    border-radius:12px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    box-shadow:0 8px 20px rgba(5,10,79,.25);
+    flex-shrink:0;
+  }
+  .mv-card h3{
+    font-size:1.3rem;
+    font-weight:700;
+    color:var(--gray-900);
+    margin:0;
+  }
+  .mv-card p{
+    font-size:0.95rem;
+    color:var(--gray-600);
+    line-height:1.7;
+    position:relative;
+    z-index:1;
+  }
+
+  /* ---------- FUNDADORES ---------- */
+  .founders{
+    padding:4rem 0;
+    background:var(--white);
+  }
+  .founders-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:2rem;
+    margin-top:3rem;
+  }
+  .founder-card{
+    background:rgba(255,255,255,.9);
+    backdrop-filter:blur(20px);
+    border-radius:20px;
+    padding:2rem;
+    border:1px solid rgba(0,0,0,.08);
+    box-shadow:0 4px 20px rgba(0,0,0,.06);
+    transition:.3s;
+    text-align:center;
+  }
+  .founder-card:hover{
+    transform:translateY(-8px);
+    box-shadow:0 12px 40px rgba(0,0,0,.12);
+  }
+  .founder-image{
+    width:140px;
+    height:140px;
+    border-radius:50%;
+    background:linear-gradient(135deg,var(--gray-100),var(--gray-50));
+    margin:0 auto 1.5rem;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    position:relative;
+    overflow:hidden;
+    border:3px solid rgba(5,10,79,.1);
+  }
+  .founder-image img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    object-position:center 20%;
+    transform:scale(1.1);
+  }
+  .founder-image svg{
+    width:50px;
+    height:50px;
+    opacity:.3;
+  }
+  .founder-name{
+    font-size:1.1rem;
+    font-weight:700;
+    color:var(--gray-900);
+    margin-bottom:1rem;
+  }
+  .founder-details{
+    text-align:left;
+    margin-top:1rem;
+  }
+  .founder-detail-item{
+    margin-bottom:0.6rem;
+    font-size:0.8rem;
+    line-height:1.4;
+  }
+  .founder-detail-label{
+    font-weight:600;
+    color:var(--primary);
+    display:block;
+    margin-bottom:0.2rem;
+    font-size:0.8rem;
+  }
+  .founder-detail-value{
+    color:var(--gray-600);
+    display:block;
+    font-size:0.78rem;
+  }
+
+  /* ---------- VALORES ---------- */
+  .values{
+    background:linear-gradient(135deg,rgba(249,250,251,.8)0%,rgba(255,255,255,.6)100%);
+    padding:4rem 0;
+  }
+  .values-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:2rem;
+    margin-top:3rem;
+  }
+  .value-card{
+    text-align:center;
+    padding:2rem;
+    border-radius:16px;
+    background:rgba(255,255,255,.7);
+    backdrop-filter:blur(20px);
+    border:1px solid rgba(255,255,255,.3);
+    transition:.3s;
+  }
+  .value-card:hover{
+    transform:translateY(-5px);
+    box-shadow:0 15px 40px rgba(0,0,0,.1);
+  }
+  .value-icon{
+    width:45px;
+    height:45px;
+    background:var(--primary);
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    margin:0 auto 1rem;
+    font-size:20px;
+    color:var(--white);
+  }
+  .value-card h4{
+    font-size:1.1rem;
+    font-weight:700;
+    margin-bottom:.5rem;
+    color:var(--gray-900);
+  }
+  .value-card p{
+    font-size:.9rem;
+    color:var(--gray-600);
+    line-height:1.5;
+  }
+
+  /* ---------- FOOTER NUEVO ESTILO ---------- */
+  .footer{
+    background:var(--footer-bg);
+    color:var(--footer-text);
+    padding:3rem 0 1.5rem;
+  }
+  .footer-content{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    margin-bottom:2rem;
+    padding-bottom:2rem;
+  }
+  .footer-brand{
+    display:flex;
+    flex-direction:column;
+    align-items:flex-start;
+  }
+  .footer-logo{
+    height:40px;
+    width:auto;
+    margin-bottom:1rem;
+    filter:brightness(0)invert(1);
+  }
+  .footer-copyright{
+    color:var(--footer-text);
+    font-size:0.9rem;
+  }
+  .footer-section{
+    display:flex;
+    flex-direction:column;
+  }
+  .footer-section h4{
+    color:var(--white);
+    font-size:1.1rem;
+    font-weight:600;
+    margin-bottom:1rem;
+  }
+  .footer-links{
+    list-style:none;
+    display:flex;
+    flex-direction:column;
+    gap:0.5rem;
+  }
+  .footer-links a{
+    color:var(--footer-text);
+    text-decoration:none;
+    font-size:0.9rem;
+    transition:color 0.3s;
+  }
+  .footer-links a:hover{
+    color:var(--white);
+  }
+  .footer-bottom{
+    border-top:1px solid rgba(255,255,255,0.1);
+    padding-top:1.5rem;
+    text-align:center;
+    color:var(--footer-text);
+    font-size:0.85rem;
+  }
+  .footer-bottom-text{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:0.5rem;
+    flex-wrap:wrap;
+  }
+  .footer-separator{
+    color:var(--footer-text);
+    opacity:0.5;
+  }
+
+  /* ---------- ANIMACIONES ---------- */
+  .fade-in{opacity:0;transform:translateY(30px);transition:.8s;}
+  .fade-in.visible{opacity:1;transform:translateY(0);}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media(max-width:768px){
+    .navbar{top:10px;left:10px;right:10px;border-radius:16px;}
+    .nav-container{padding:1rem 1.5rem;}
+    .nav-menu{display:none;}
+    
+    .mission-vision{margin-top:90px;padding:1.5rem 0 3rem 0;}
+    
+    .mv-grid{grid-template-columns:1fr;gap:2rem;}
+    .founders-grid{grid-template-columns:1fr;gap:1.5rem;}
+    .values-grid{grid-template-columns:1fr;}
+    
+    .section{padding:3rem 0;}
+    
+    .footer-content{
+      flex-direction:column;
+      gap:2rem;
+    }
+    .footer-bottom-text{
+      flex-direction:column;
+      gap:0.3rem;
+    }
+    .footer-separator{
+      display:none;
+    }
+  }
+  @media(max-width:1024px) and (min-width:769px){
+    .founders-grid{grid-template-columns:repeat(2,1fr);}
+    .values-grid{grid-template-columns:repeat(2,1fr);}
+  }
+  </style>
+</head>
+
+<body>
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <div class="nav-container">
+        <img src="https://cdn.prod.website-files.com/686b13e5b9c3de984592aff0/69095888d460e9386b82753b_Logo%20MiToken.jpg" alt="MiToken" class="logo" />
+        <div class="nav-menu">
+          <a href="index.html" class="nav-link">Inicio</a>
+          <a href="https://xolution-new.webflow.io/proyectos-top" class="nav-link">Proyectos</a>
+          <a href="#" class="nav-link active">Nosotros</a>
+        </div>
+        <div class="nav-actions">
+          <a href="https://xolution-new.webflow.io/sign-in" class="btn btn-outline">Entrar</a>
+          <a href="https://xolution-new.webflow.io/sign-up" class="btn btn-primary">Empezar ahora</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== MISION Y VISION ===== -->
+  <section class="mission-vision">
+    <div class="container">
+      <div class="mv-grid">
+        <div class="mv-card fade-in">
+          <div class="mv-header">
+            <div class="mv-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 2L2 7V12C2 16.5 4.23 20.68 7.62 23.15L12 24L16.38 23.15C19.77 20.68 22 16.5 22 12V7L12 2M12 4.18L19 7.56V12C19 15.05 17.68 18.09 15.5 20.06L12 20.93L8.5 20.06C6.32 18.09 5 15.05 5 12V7.56L12 4.18M12 7L8 10L10 11L12 9L14 11L16 10L12 7Z"/>
+              </svg>
+            </div>
+            <h3>Nuestra Misión</h3>
+          </div>
+          <p>Democratizar el acceso a proyectos de inversión inmobiliaria de alta rentabilidad, permitiendo que cualquier persona pueda invertir en propiedades desde montos accesibles, con total transparencia y respaldo legal.</p>
+        </div>
+        
+        <div class="mv-card fade-in">
+          <div class="mv-header">
+            <div class="mv-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg">
+                <path d="M23 12L20.56 9.22L20.9 5.54L17.29 4.72L15.4 1.54L12 3L8.6 1.54L6.71 4.72L3.1 5.53L3.44 9.21L1 12L3.44 14.78L3.1 18.47L6.71 19.29L8.6 22.47L12 21L15.4 22.46L17.29 19.28L20.9 18.46L20.56 14.78L23 12M13 17H11V15H13V17M13 13H11V7H13V13Z"/>
+              </svg>
+            </div>
+            <h3>Nuestra Visión</h3>
+          </div>
+          <p>Ser la plataforma líder en Latinoamérica de inversión inmobiliaria tokenizada, transformando la manera en que las personas acceden a oportunidades de inversión en bienes raíces, creando un ecosistema financiero más inclusivo y eficiente.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== VALORES ===== -->
+  <section class="values">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Nuestros Valores</h2>
+        <p class="section-subtitle">Los principios que guían cada una de nuestras decisiones</p>
+      </div>
+      
+      <div class="values-grid">
+        <div class="value-card fade-in">
+          <div class="value-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 1L3 5V11C3 16.5 6.8 21.7 12 23C17.2 21.7 21 16.5 21 11V5L12 1M12 3.2L19 6.3V11C19 15.5 16 19.9 12 20.9C8 19.9 5 15.5 5 11V6.3L12 3.2M12 7L9 10L11 12L12 11L14 13L15 12L12 7Z"/>
+            </svg>
+          </div>
+          <h4>Transparencia</h4>
+          <p>Información clara y accesible sobre cada inversión</p>
+        </div>
+        <div class="value-card fade-in">
+          <div class="value-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 17.27L18.18 21L16.54 13.97L22 9.24L14.81 8.63L12 2L9.19 8.63L2 9.24L7.46 13.97L5.82 21L12 17.27Z"/>
+            </svg>
+          </div>
+          <h4>Confianza</h4>
+          <p>Respaldo legal completo y procesos seguros</p>
+        </div>
+        <div class="value-card fade-in">
+          <div class="value-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 2A10 10 0 0 0 2 12A10 10 0 0 0 12 22A10 10 0 0 0 22 12A10 10 0 0 0 12 2M12 4A8 8 0 0 1 20 12A8 8 0 0 1 12 20A8 8 0 0 1 4 12A8 8 0 0 1 12 4M12 6A6 6 0 0 0 6 12A6 6 0 0 0 12 18A6 6 0 0 0 18 12A6 6 0 0 0 12 6M12 8A4 4 0 0 1 16 12A4 4 0 0 1 12 16A4 4 0 0 1 8 12A4 4 0 0 1 12 8Z"/>
+            </svg>
+          </div>
+          <h4>Accesibilidad</h4>
+          <p>Democratizando inversiones inmobiliarias para todos</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FUNDADORES ===== -->
+  <section class="founders">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Nuestro Equipo Fundador</h2>
+      </div>
+      
+      <div class="founders-grid">
+        <!-- Godfrey Dawson -->
+        <div class="founder-card fade-in">
+          <div class="founder-image">
+            <img src="https://cdn.prod.website-files.com/686b13e5b9c3de984592aff0/690950afcd5b709a464f247a_Godfrey%20Dawson.jpeg" alt="Godfrey Dawson">
+          </div>
+          <h3 class="founder-name">Godfrey Dawson, CEO</h3>
+          <div class="founder-details">
+            <div class="founder-detail-item">
+              <span class="founder-detail-label">Perfil:</span>
+              <span class="founder-detail-value">Empresario, desarrollador de proyectos, Ingeniero Financiero con más de 25 años de experiencia en Banca Empresas e Inmobiliaria en diferentes segmentos, manejo del mercado de capitales, productos financieros y soluciones para la empresa nacional e internacional. Conocimiento que en más de 7 años como independiente y empresario ha puesto a disposición para plantear soluciones reales y efectivas.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Marcelo Fuenzalida -->
+        <div class="founder-card fade-in">
+          <div class="founder-image">
+            <img src="https://cdn.prod.website-files.com/686b13e5b9c3de984592aff0/690950af58040d81dc106bd4_Marcelo%20Fuenzalida.jpeg" alt="Marcelo Fuenzalida">
+          </div>
+          <h3 class="founder-name">Marcelo Fuenzalida, COO</h3>
+          <div class="founder-details">
+            <div class="founder-detail-item">
+              <span class="founder-detail-label">Perfil:</span>
+              <span class="founder-detail-value">Técnico en administración de empresa con mención en comercio exterior. Alta capacidad analítica, trabajo en equipo y manejo de tiempo. Profesional proactivo, responsable, orientado a resultados y con capacidad para adaptarse a distintos ambientes. Interés en desarrollar áreas relacionadas a finanzas, inversiones y economía.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sergio Jimenez -->
+        <div class="founder-card fade-in">
+          <div class="founder-image">
+            <img src="https://cdn.prod.website-files.com/686b13e5b9c3de984592aff0/690959b1e2d94f386f8bf8c7_Sergio%20Jim%C3%A9nez%20Garrido.jpeg" alt="Sergio Jiménez Garrido">
+          </div>
+          <h3 class="founder-name">Sergio Jiménez Garrido, CRO</h3>
+          <div class="founder-details">
+            <div class="founder-detail-item">
+              <span class="founder-detail-label">Perfil:</span>
+              <span class="founder-detail-value">Operador Mesa de Dinero Senior con más de 25 años de experiencia en el sector Bancario y Corredoras de Bolsa. Liderando equipos de más de 10 personas con orientación a resultados, especialista en operaciones FX spot y Forward, atendiendo a clientes de grandes empresas como Bancos, Corredores de Bolsa e importantes empresas de Chile. Ingeniero Comercial, acreditado CAMV categoría operador. Proactivo, con gran capacidad de trabajo en equipo, liderazgo y excelentes relaciones interpersonales.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Nelson Vega -->
+        <div class="founder-card fade-in">
+          <div class="founder-image">
+            <img src="https://cdn.prod.website-files.com/686b13e5b9c3de984592aff0/690959b1f4d5b80cd8d684b7_Nelson%20Vega%20Montoille.jpeg" alt="Nelson Vega Montoille">
+          </div>
+          <h3 class="founder-name">Nelson Vega Montoille, CFO</h3>
+          <div class="founder-details">
+            <div class="founder-detail-item">
+              <span class="founder-detail-label">Perfil:</span>
+              <span class="founder-detail-value">Ingeniero Comercial, MBA, con una trayectoria de más de 15 años en el rubro financiero y bancario principalmente en Inversiones y Banca Empresas.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pedro Villarroel -->
+        <div class="founder-card fade-in">
+          <div class="founder-image">
+            <img src="https://cdn.prod.website-files.com/686b13e5b9c3de984592aff0/690950af699bc6eb58da6412_Pedro%20Villarroel%20Guti%C3%A9rrez.jpeg" alt="Pedro Villarroel Gutiérrez">
+          </div>
+          <h3 class="founder-name">Pedro Villarroel Gutiérrez, CMO</h3>
+          <div class="founder-details">
+            <div class="founder-detail-item">
+              <span class="founder-detail-label">Perfil:</span>
+              <span class="founder-detail-value">Empresario y Fundador con Sólida Formación Financiera (Licenciado en Administración de Empresas, Finanzas y Marketing). Enfoque principal en la creación de valor y el desarrollo estratégico de negocio (business development) en activos financieros y reales, sustentado por un liderazgo comercial de alto impacto. Extensa y sólida red de contactos que abarca mesas de dinero (treasury desks) de bancos y brokers internacionales, clave para la expansión y el crecimiento empresarial.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <img src="https://cdn.prod.website-files.com/686b13e5b9c3de984592aff0/68c84560f397fcf9d6fc7e3e_Icono%20(2).png" alt="MiToken Logo" class="footer-logo">
+          <div class="footer-copyright">© 2025 MiToken</div>
+        </div>
+        
+        <div class="footer-section">
+          <h4>Información</h4>
+          <ul class="footer-links">
+            <li><a href="#">Quiénes somos</a></li>
+            <li><a href="#">Postula tu propiedad</a></li>
+            <li><a href="#">Términos del servicio</a></li>
+            <li><a href="#">Privacidad</a></li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="footer-bottom">
+        <div class="footer-bottom-text">
+          <span>© 2025 MiToken. Todos los derechos reservados.</span>
+          <span class="footer-separator">|</span>
+          <span>Av. Apoquindo 6410 oficina 212, Santiago, Chile</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    /* Navbar blur on scroll */
+    window.addEventListener('scroll',()=>document.getElementById('navbar').classList.toggle('scrolled',window.scrollY>50));
+
+    /* Fade-in animation */
+    const observer=new IntersectionObserver(entries=>{
+      entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});
+    },{threshold:.1,rootMargin:'0px 0px -50px 0px'});
+    document.querySelectorAll('.fade-in').forEach(el=>observer.observe(el));
+  </script>
+</body>
+</html>
